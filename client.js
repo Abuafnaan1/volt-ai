@@ -43,18 +43,22 @@ function official(button,title,index){
 }
 
 function list(){
- $('free').replaceChildren();$('paid').replaceChildren()
- const names=['DeepSeek','Qwen','Gemma','Llama','GPT','Claude','Gemini']
+ $('free').replaceChildren();$('web').replaceChildren()
+ const names=['DeepSeek','Qwen','Gemma','Llama','ChatGPT','Claude','Gemini']
  for(const [i,m] of names.entries()){
  if(!m.toLowerCase().includes($('filter').value.toLowerCase()))continue
- const b=btn($(i<4?'free':'paid'),m,()=>{if(i<4&&models[m])select(m);else popup(m,i<4?'No free endpoint available right now.':'Paid access is locked. Free Gemini options appear under Free models when available.')})
+ const b=btn($(i<4?'free':'web'),m,()=>{
+  if(i<4&&models[m])return select(m)
+  window.open(sites[i],'_blank','noopener,noreferrer')
+ })
+ b.title=i<4&&models[m]?'Chat in Volt':'Open '+m+' in a new tab'
  b.className='model'+(m===choice&&i<4?' active':'')
  const icon=document.createElement('i'),e=document.createElement('em')
- icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent=i<4?'':'🔒';b.append(e);official(b,m,i)
+ icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent='';b.append(e);official(b,m,i)
  }
  if(models.Gemini&&'gemini'.includes($('filter').value.toLowerCase()))btn($('free'),'✦　Gemini Flash-Lite　›',()=>select('Gemini')).className='model'
 }
-async function refresh(){try{const r=await fetch('/models');if(!r.ok)throw Error();const d=await r.json();models=d.models;$('status').textContent=Object.keys(models).length?'Updated just now':'Cloud unavailable here'}catch{$('status').textContent='Refresh failed'}list()}
+async function refresh(){try{const r=await fetch('/models');if(!r.ok)throw Error();const d=await r.json();models=d.models;$('status').textContent=Object.keys(models).length?'Updated just now':'Web chat available'}catch{$('status').textContent='Refresh failed'}list()}
 $('filter').oninput=list;$('refresh').onclick=refresh
 async function send(){
  const t=$('prompt').value.trim(),n=serial,m=choice
@@ -105,5 +109,6 @@ async function runVoice(mic){
  }catch(e){if(n===serial)msg(e.message)}
 }
 $('listen').onclick=()=>runVoice(true);$('stop').onclick=()=>{serial++;stop();msg('Stopped.')}
+
 
 
