@@ -32,6 +32,16 @@ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{$('prompt'
 function select(m){choice=m;$('auto').textContent='✧ '+m+' ﹀';$('box').close();hide();msg(models[m]||'');list()}
 function picker(){const c=popup('Free Hybrid','Auto uses the first available free cloud model. Browser AI keeps messages on device.');for(const m of ['Auto',...Object.keys(models),'Browser AI'])btn(c,m,()=>select(m))}
 $('mode').onclick=$('auto').onclick=picker
+const sites=['https://chat.deepseek.com/','https://chat.qwen.ai/','https://ai.google.dev/gemma','https://www.llama.com/','https://chatgpt.com/','https://claude.ai/','https://gemini.google.com/']
+function official(button,title,index){
+ const wrap=document.createElement('div'),a=document.createElement('a')
+ button.before(wrap);wrap.append(button,a);wrap.style.position='relative'
+ a.href=sites[index];a.target='_blank';a.rel='noopener noreferrer';a.textContent='↗'
+ a.title='Open '+title+' official website';a.setAttribute('aria-label',a.title)
+ a.style.cssText='position:absolute;right:1px;top:50%;transform:translateY(-50%);color:#bde6ff;padding:.5em .66em'
+ button.style.paddingRight='2.2em'
+}
+
 function list(){
  $('free').replaceChildren();$('paid').replaceChildren()
  const names=['DeepSeek','Qwen','Gemma','Llama','GPT','Claude','Gemini']
@@ -40,7 +50,7 @@ function list(){
  const b=btn($(i<4?'free':'paid'),m,()=>{if(i<4&&models[m])select(m);else popup(m,i<4?'No free endpoint available right now.':'Paid access is locked. Free Gemini options appear under Free models when available.')})
  b.className='model'+(m===choice&&i<4?' active':'')
  const icon=document.createElement('i'),e=document.createElement('em')
- icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent=i<4?'›':'🔒  ›';b.append(e)
+ icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent=i<4?'':'🔒';b.append(e);official(b,m,i)
  }
  if(models.Gemini&&'gemini'.includes($('filter').value.toLowerCase()))btn($('free'),'✦　Gemini Flash-Lite　›',()=>select('Gemini')).className='model'
 }
@@ -95,4 +105,5 @@ async function runVoice(mic){
  }catch(e){if(n===serial)msg(e.message)}
 }
 $('listen').onclick=()=>runVoice(true);$('stop').onclick=()=>{serial++;stop();msg('Stopped.')}
+
 
