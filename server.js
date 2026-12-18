@@ -31,7 +31,7 @@ async function route(req,env){
  if(path==='/'&&req.method==='GET'){
  const nonce=crypto.randomUUID().replaceAll('-','')
  headers['Content-Type']='text/html;charset=utf-8'
- headers['Content-Security-Policy']="default-src 'self'; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+ headers['Content-Security-Policy']="default-src 'self'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; script-src 'nonce-"+nonce+"'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
  return new Response(page.replace('NONCE',nonce).replace('AUTHLINK',signed?'<a target="_top" href="/signout-with-chatgpt?return_to=%2F">Sign out</a>':'<a target="_top" href="/signin-with-chatgpt?return_to=%2F">Sign in / Sign up</a>').replace('SIGNED',String(signed)),{headers})
  }
  if(req.method==='POST'&&(req.headers.get('origin')!==url.origin||req.headers.get('content-type')!=='application/json'))return json({},403)
@@ -79,4 +79,5 @@ async function route(req,env){
  return answer?json({answer,id}):json({error:'No answer returned. Try rephrasing.'},502)
 }
 export default {async fetch(req,env){try{return await route(req,env)}catch{return Response.json({error:'Service unavailable. Try again later.'},{status:503})}}}
+
 

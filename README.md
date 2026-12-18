@@ -14,3 +14,6 @@ An allowlist limits Google free access to selected regions. Users must affirm th
 
 ## Direct chat
 Set native server secrets OPENAI_API_KEY, ANTHROPIC_API_KEY and GEMINI_API_KEY individually. Optional OPENAI_MODEL and ANTHROPIC_MODEL override the GPT and Claude defaults. Website subscriptions do not fund these APIs. Configure quotas and budget controls with the providers before enabling public traffic. Auto excludes the direct OpenAI and Anthropic routes. The ChatGPT card uses an OpenAI GPT model through Responses. It does not access ChatGPT user history or subscriptions. Visitors use hosted sign-in and never enter provider keys.
+
+## GitHub public repositories
+Opening GitHub refreshes the public account list through the GitHub REST API. If the API is rate limited, Volt shows its last known list. File previews read up to 40,000 characters from raw.githubusercontent.com. Add selected excerpts to a draft before sending. GitHub handles edit review and pull requests under the visitor's own permissions. Volt has no repository write token or private GitHub access.
