@@ -1,10 +1,16 @@
 # Volt AI
 
+[![License: MIT](https://img.shields.io/badge/Volt_AI-MIT-11775b)](LICENSE) [![Release](https://img.shields.io/github/v/release/Abuafnaan1/volt-ai)](https://github.com/Abuafnaan1/volt-ai/releases)
+
 [Open Volt](https://volt-ai-studio-preview.salmanrazzak6.chatgpt.site/) · [Project collection](#project-collection) · [Local build](#local-build) · [Contributing](CONTRIBUTING.md)
 
 Volt combines a chat workspace with a public GitHub file browser. Select **GitHub** in the sidebar, choose a project and open a source file. Highlight the lines you want and choose **Add to prompt**. Repeat with another project to compare implementations in one draft.
 
 Cloud chat requires provider credentials on the server. The interface works without visitor keys. Browser AI, speech recognition and translation depend on browser support. Treat repository text as untrusted input and review excerpts before sending them.
+
+## License and attribution
+
+Copyright © 2026 Salman Razzak. Original Volt AI code is available under the [MIT License](LICENSE). The 11 linked projects keep their own licenses. See [third-party credits, licenses and notices](THIRD_PARTY_LICENSES.md). Renamed forks remain independent of their upstream authors.
 
 ## Project collection
 
@@ -12,17 +18,17 @@ The eleven folders below are Git submodules pinned to commits in Abuafnaan1’s 
 
 | Project | Focus | Upstream |
 | --- | --- | --- |
-| [free-claude-code](projects/free-claude-code) | Coding assistant | [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) |
-| [CLI-Anything](projects/CLI-Anything) | Command-line interfaces | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) |
-| [claude-mem](projects/claude-mem) | Coding session memory | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
-| [OmniRoute](projects/OmniRoute) | Model routing | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
-| [superpowers](projects/superpowers) | Development workflows | [obra/superpowers](https://github.com/obra/superpowers) |
-| [freellmapi](projects/freellmapi) | Model API tools | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) |
-| [ui-ux-pro-max-skill](projects/ui-ux-pro-max-skill) | Interface design | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| [paperclip](projects/paperclip) | Agent orchestration | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
-| [ECC](projects/ECC) | Coding agent configuration | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
-| [public-apis](projects/public-apis) | API directory | [public-apis/public-apis](https://github.com/public-apis/public-apis) |
-| [day-trader-skill](projects/day-trader-skill) | Trading research tools | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) |
+| [volt-code](projects/volt-code) | Coding assistant | [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) |
+| [volt-cli](projects/volt-cli) | Command-line interfaces | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) |
+| [volt-memory](projects/volt-memory) | Coding session memory | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
+| [volt-router](projects/volt-router) | Model routing | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
+| [volt-superpowers](projects/volt-superpowers) | Development workflows | [obra/superpowers](https://github.com/obra/superpowers) |
+| [volt-llm-api](projects/volt-llm-api) | Model API tools | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) |
+| [volt-design](projects/volt-design) | Interface design | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| [volt-orchestrator](projects/volt-orchestrator) | Agent orchestration | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
+| [volt-agent-core](projects/volt-agent-core) | Coding agent configuration | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| [volt-api-hub](projects/volt-api-hub) | API directory | [public-apis/public-apis](https://github.com/public-apis/public-apis) |
+| [volt-trader](projects/volt-trader) | Trading research tools | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) |
 
 ### Get all eleven projects
 
@@ -32,7 +38,7 @@ cd volt-ai
 git submodule status
 ```
 
-For an existing checkout, run `git submodule sync --recursive` followed by `git submodule update --init --depth 1`. GitHub’s source ZIP excludes submodule contents. To fetch only one project, use `git submodule update --init --depth 1 projects/superpowers`.
+For an existing checkout, run `git submodule sync --recursive` followed by `git submodule update --init --depth 1`. GitHub’s source ZIP excludes submodule contents. To fetch only one project, use `git submodule update --init --depth 1 projects/volt-superpowers`.
 
 ## Local build
 

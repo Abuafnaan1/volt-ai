@@ -1,33 +1,33 @@
-[submodule "projects/OmniRoute"]
-	path = projects/OmniRoute
-	url = https://github.com/Abuafnaan1/OmniRoute.git
-[submodule "projects/CLI-Anything"]
-	path = projects/CLI-Anything
-	url = https://github.com/Abuafnaan1/CLI-Anything.git
-[submodule "projects/free-claude-code"]
-	path = projects/free-claude-code
-	url = https://github.com/Abuafnaan1/free-claude-code.git
-[submodule "projects/claude-mem"]
-	path = projects/claude-mem
-	url = https://github.com/Abuafnaan1/claude-mem.git
-[submodule "projects/superpowers"]
-	path = projects/superpowers
-	url = https://github.com/Abuafnaan1/superpowers.git
-[submodule "projects/ui-ux-pro-max-skill"]
-	path = projects/ui-ux-pro-max-skill
-	url = https://github.com/Abuafnaan1/ui-ux-pro-max-skill.git
-[submodule "projects/freellmapi"]
-	path = projects/freellmapi
-	url = https://github.com/Abuafnaan1/freellmapi.git
-[submodule "projects/paperclip"]
-	path = projects/paperclip
-	url = https://github.com/Abuafnaan1/paperclip.git
-[submodule "projects/public-apis"]
-	path = projects/public-apis
-	url = https://github.com/Abuafnaan1/public-apis.git
-[submodule "projects/ECC"]
-	path = projects/ECC
-	url = https://github.com/Abuafnaan1/ECC.git
-[submodule "projects/day-trader-skill"]
-	path = projects/day-trader-skill
-	url = https://github.com/Abuafnaan1/day-trader-skill.git
+[submodule "projects/volt-code"]
+	path = projects/volt-code
+	url = https://github.com/Abuafnaan1/volt-code.git
+[submodule "projects/volt-cli"]
+	path = projects/volt-cli
+	url = https://github.com/Abuafnaan1/volt-cli.git
+[submodule "projects/volt-memory"]
+	path = projects/volt-memory
+	url = https://github.com/Abuafnaan1/volt-memory.git
+[submodule "projects/volt-router"]
+	path = projects/volt-router
+	url = https://github.com/Abuafnaan1/volt-router.git
+[submodule "projects/volt-superpowers"]
+	path = projects/volt-superpowers
+	url = https://github.com/Abuafnaan1/volt-superpowers.git
+[submodule "projects/volt-llm-api"]
+	path = projects/volt-llm-api
+	url = https://github.com/Abuafnaan1/volt-llm-api.git
+[submodule "projects/volt-design"]
+	path = projects/volt-design
+	url = https://github.com/Abuafnaan1/volt-design.git
+[submodule "projects/volt-orchestrator"]
+	path = projects/volt-orchestrator
+	url = https://github.com/Abuafnaan1/volt-orchestrator.git
+[submodule "projects/volt-agent-core"]
+	path = projects/volt-agent-core
+	url = https://github.com/Abuafnaan1/volt-agent-core.git
+[submodule "projects/volt-api-hub"]
+	path = projects/volt-api-hub
+	url = https://github.com/Abuafnaan1/volt-api-hub.git
+[submodule "projects/volt-trader"]
+	path = projects/volt-trader
+	url = https://github.com/Abuafnaan1/volt-trader.git

@@ -105,7 +105,7 @@ $('listen').onclick=()=>runVoice(true);$('stop').onclick=()=>{serial++;stop();ms
 const repoOwner='Abuafnaan1'
 const repoBase='https://github.com/'+repoOwner+'/'
 const apiBase='https://api.github.com/'
-let projects=['volt-ai','free-claude-code','CLI-Anything','claude-mem','OmniRoute','superpowers','freellmapi','ui-ux-pro-max-skill','paperclip','ECC','public-apis','day-trader-skill'].map(name=>({name}))
+let projects=['volt-ai','volt-code','volt-cli','volt-memory','volt-router','volt-superpowers','volt-llm-api','volt-design','volt-orchestrator','volt-agent-core','volt-api-hub','volt-trader'].map(name=>({name}))
 let syncStatus='Saved public list',viewId=0
 const repoButton=btn($('side'),'⌘　 GitHub',showProjects)
 $('studio').after(repoButton)

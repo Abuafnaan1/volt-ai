@@ -1,1 +1,15 @@
-{"name":"volt-ai","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node build.mjs","test":"node --check client.js && node build.mjs && node test.mjs"}}
+{
+  "name": "volt-ai",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --check client.js && node build.mjs && node test.mjs"
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:Abuafnaan1/volt-ai"
+}
