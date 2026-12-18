@@ -11,3 +11,6 @@ Use hosted secrets GEMINI_API_KEY and optionally OPENROUTER_API_KEY. Only use a 
 ## Limits
 An allowlist limits Google free access to selected regions. Users must affirm they are adults before cloud chat. Google may review free prompts and replies. Chats are kept in tab memory. The rate limit is per worker instance. Provider quotas apply. Browser speech and translation depend on language support. No paid models are enabled.
 
+
+## Direct chat
+Set native server secrets OPENAI_API_KEY, ANTHROPIC_API_KEY and GEMINI_API_KEY individually. Optional OPENAI_MODEL and ANTHROPIC_MODEL override the GPT and Claude defaults. Website subscriptions do not fund these APIs. Configure quotas and budget controls with the providers before enabling public traffic. Auto excludes the direct OpenAI and Anthropic routes. The ChatGPT card uses an OpenAI GPT model through Responses. It does not access ChatGPT user history or subscriptions. Visitors use hosted sign-in and never enter provider keys.

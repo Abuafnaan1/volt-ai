@@ -29,43 +29,32 @@ $('plus').onclick=()=>$('file').click()
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;if(f.size>9000)return msg('Choose a text file under 9 KB.');$('prompt').value=(await f.text()).slice(0,9500);$('file').value=''}
 $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return msg('Speech recognition is unavailable here.');stop();rec=new R();rec.onresult=e=>$('prompt').value+=e.results[0][0].transcript;rec.onerror=()=>msg('Microphone unavailable.');rec.start()}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{$('prompt').value=['Help me write ','Help me code ','Explain what is known about '][i];$('prompt').focus()})
-function select(m){choice=m;$('auto').textContent='✧ '+m+' ﹀';$('box').close();hide();msg(models[m]||'');list()}
+function select(m){if(choice!==m){consent=false;serial++;$('send').disabled=false}choice=m;$('auto').textContent='✧ '+m+' ﹀';$('box').close();hide();msg(models[m]||(['Auto','Browser AI'].includes(m)?'':m+' is not connected yet.'));list()}
 function picker(){const c=popup('Free Hybrid','Auto uses the first available free cloud model. Browser AI keeps messages on device.');for(const m of ['Auto',...Object.keys(models),'Browser AI'])btn(c,m,()=>select(m))}
 $('mode').onclick=$('auto').onclick=picker
-const sites=['https://chat.deepseek.com/','https://chat.qwen.ai/','https://ai.google.dev/gemma','https://www.llama.com/','https://chatgpt.com/','https://claude.ai/','https://gemini.google.com/']
-function official(button,title,index){
- const wrap=document.createElement('div'),a=document.createElement('a')
- button.before(wrap);wrap.append(button,a);wrap.style.position='relative'
- a.href=sites[index];a.target='_blank';a.rel='noopener noreferrer';a.textContent='↗'
- a.title='Open '+title+' official website';a.setAttribute('aria-label',a.title)
- a.style.cssText='position:absolute;right:1px;top:50%;transform:translateY(-50%);color:#bde6ff;padding:.5em .66em'
- button.style.paddingRight='2.2em'
-}
-
 function list(){
  $('free').replaceChildren();$('web').replaceChildren()
  const names=['DeepSeek','Qwen','Gemma','Llama','ChatGPT','Claude','Gemini']
  for(const [i,m] of names.entries()){
  if(!m.toLowerCase().includes($('filter').value.toLowerCase()))continue
- const b=btn($(i<4?'free':'web'),m,()=>{
-  if(i<4&&models[m])return select(m)
-  window.open(sites[i],'_blank','noopener,noreferrer')
- })
- b.title=i<4&&models[m]?'Chat in Volt':'Open '+m+' in a new tab'
- b.className='model'+(m===choice&&i<4?' active':'')
+
+ const b=btn($(i<4?'free':'web'),m,()=>{select(m);$('prompt').focus()})
+ b.title='Chat in Volt with '+m
+ b.className='model'+(m===choice?' active':'')
  const icon=document.createElement('i'),e=document.createElement('em')
- icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent='';b.append(e);official(b,m,i)
+ icon.style.backgroundPosition='-59.65em -'+([259,331,404,476,614,687,757][i]/21.42)+'em';b.prepend(icon);e.textContent='›';b.append(e)
  }
- if(models.Gemini&&'gemini'.includes($('filter').value.toLowerCase()))btn($('free'),'✦　Gemini Flash-Lite　›',()=>select('Gemini')).className='model'
+
 }
-async function refresh(){try{const r=await fetch('/models');if(!r.ok)throw Error();const d=await r.json();models=d.models;$('status').textContent=Object.keys(models).length?'Updated just now':'Web chat available'}catch{$('status').textContent='Refresh failed'}list()}
+async function refresh(){try{const r=await fetch('/models');if(!r.ok)throw Error();const d=await r.json();models=d.models;$('status').textContent=Object.keys(models).length?'Updated just now':'Cloud setup pending'}catch{$('status').textContent='Refresh failed'}list()}
 $('filter').oninput=list;$('refresh').onclick=refresh
 async function send(){
  const t=$('prompt').value.trim(),n=serial,m=choice
  if(!t||$('send').disabled)return
  const browser=m==='Browser AI'
  if(!browser&&!signed){const c=popup('Welcome to Volt','Sign in with ChatGPT or create an account to use cloud chat. No provider key required.');c.append(document.querySelector('footer a').cloneNode(true));return}
- if(!browser&&!consent){const c=popup('Cloud chat · 18+','Your messages and recent context go to Google or the selected free provider. Google may review and use free-tier data for training. Do not share sensitive information.');btn(c,'I am 18+ and agree to send',()=>{consent=true;$('box').close();send()});return}
+ if(!browser && (m==='Auto'?!Object.keys(models).some(x=>!['Claude','ChatGPT'].includes(x)):!models[m]))return msg('Cloud connection unavailable. Choose Browser AI under Auto on a supported device.')
+ if(!browser&&!consent){const c=popup('Cloud chat · 18+','Your message and up to ten previous messages will go to '+(m==='ChatGPT'?'OpenAI':m==='Claude'?'Anthropic':m==='Gemini'?'Google':'Google or OpenRouter')+'. Google may review and use free-tier data for training. Do not share sensitive information.');btn(c,'I am 18+ and agree to send',()=>{consent=true;$('box').close();send()});return}
  $('send').disabled=true;msg('Thinking…')
  const messages=[...(active?.items||[]).slice(-10),{role:'user',content:t}]
  try{
