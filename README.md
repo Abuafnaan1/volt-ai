@@ -1,19 +1,62 @@
 # Volt AI
 
-A Sites Worker with hosted ChatGPT sign-in, Google Gemini, free OpenRouter routing and browser translation. Visitors never need to supply provider credentials.
+[Open Volt](https://volt-ai-studio-preview.salmanrazzak6.chatgpt.site/) · [Project collection](#project-collection) · [Local build](#local-build) · [Contributing](CONTRIBUTING.md)
 
-## Build
-Use Node 22 or newer. Run `node build.mjs` then `node test.mjs`. Tests mock the cloud provider. Deploy dist/server/index.js behind ChatGPT Sites. Never trust identity headers outside that authenticated gateway.
+Volt combines a chat workspace with a public GitHub file browser. Select **GitHub** in the sidebar, choose a project and open a source file. Highlight the lines you want and choose **Add to prompt**. Repeat with another project to compare implementations in one draft.
 
-## Configuration
-Use hosted secrets GEMINI_API_KEY and optionally OPENROUTER_API_KEY. Only use a Google free-tier project without billing. This repository contains no credentials or production deployment identifiers.
+Cloud chat requires provider credentials on the server. The interface works without visitor keys. Browser AI, speech recognition and translation depend on browser support. Treat repository text as untrusted input and review excerpts before sending them.
 
-## Limits
-An allowlist limits Google free access to selected regions. Users must affirm they are adults before cloud chat. Google may review free prompts and replies. Chats are kept in tab memory. The rate limit is per worker instance. Provider quotas apply. Browser speech and translation depend on language support. No paid models are enabled.
+## Project collection
 
+The eleven folders below are Git submodules pinned to commits in Abuafnaan1’s forks. Each project retains its own history, license and setup instructions. Cloning with submodules downloads the source. Volt does not install or run these tools automatically.
 
-## Direct chat
-Set native server secrets OPENAI_API_KEY, ANTHROPIC_API_KEY and GEMINI_API_KEY individually. Optional OPENAI_MODEL and ANTHROPIC_MODEL override the GPT and Claude defaults. Website subscriptions do not fund these APIs. Configure quotas and budget controls with the providers before enabling public traffic. Auto excludes the direct OpenAI and Anthropic routes. The ChatGPT card uses an OpenAI GPT model through Responses. It does not access ChatGPT user history or subscriptions. Visitors use hosted sign-in and never enter provider keys.
+| Project | Focus | Upstream |
+| --- | --- | --- |
+| [free-claude-code](projects/free-claude-code) | Coding assistant | [Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) |
+| [CLI-Anything](projects/CLI-Anything) | Command-line interfaces | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) |
+| [claude-mem](projects/claude-mem) | Coding session memory | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) |
+| [OmniRoute](projects/OmniRoute) | Model routing | [cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute) |
+| [superpowers](projects/superpowers) | Development workflows | [obra/superpowers](https://github.com/obra/superpowers) |
+| [freellmapi](projects/freellmapi) | Model API tools | [tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi) |
+| [ui-ux-pro-max-skill](projects/ui-ux-pro-max-skill) | Interface design | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| [paperclip](projects/paperclip) | Agent orchestration | [paperclipai/paperclip](https://github.com/paperclipai/paperclip) |
+| [ECC](projects/ECC) | Coding agent configuration | [affaan-m/ECC](https://github.com/affaan-m/ECC) |
+| [public-apis](projects/public-apis) | API directory | [public-apis/public-apis](https://github.com/public-apis/public-apis) |
+| [day-trader-skill](projects/day-trader-skill) | Trading research tools | [Jakeschincariol/day-trader-skill](https://github.com/Jakeschincariol/day-trader-skill) |
 
-## GitHub public repositories
-Opening GitHub refreshes the public account list through the GitHub REST API. If the API is rate limited, Volt shows its last known list. File previews read up to 40,000 characters from raw.githubusercontent.com. Add selected excerpts to a draft before sending. GitHub handles edit review and pull requests under the visitor's own permissions. Volt has no repository write token or private GitHub access.
+### Get all eleven projects
+
+```sh
+git clone --recurse-submodules --shallow-submodules https://github.com/Abuafnaan1/volt-ai.git
+cd volt-ai
+git submodule status
+```
+
+For an existing checkout, run `git submodule sync --recursive` followed by `git submodule update --init --depth 1`. GitHub’s source ZIP excludes submodule contents. To fetch only one project, use `git submodule update --init --depth 1 projects/superpowers`.
+
+## Local build
+
+Volt itself needs Node.js 22 or newer and no third-party packages. The build and offline tests work without checking out the submodules.
+
+```sh
+npm test
+```
+
+The build bundles the HTML, browser script and artwork into `dist/server/index.js`. Tests exercise authentication, regional restrictions, provider selection and simulated replies. They do not make paid API calls.
+
+## Hosting and providers
+
+Deploy the Worker behind ChatGPT Sites authentication. Never trust identity headers submitted directly by a browser. Store keys only in the host’s secret manager.
+
+| Route | Server secret | Behavior |
+| --- | --- | --- |
+| Gemini | `GEMINI_API_KEY` | Eligible Flash-Lite models in supported regions |
+| OpenRouter | `OPENROUTER_API_KEY` | Zero-priced endpoints marked free |
+| OpenAI | `OPENAI_API_KEY` | GPT through Responses, explicit selection |
+| Anthropic | `ANTHROPIC_API_KEY` | Claude through Messages, explicit selection |
+
+Optional overrides are `OPENAI_MODEL` and `ANTHROPIC_MODEL`. Auto excludes direct OpenAI and Anthropic routes. Set provider spending limits before enabling credentials. The built-in throttle is per Worker instance. Free-tier quotas and provider data policies apply.
+
+## Privacy and permissions
+
+Chat history stays in tab memory. Cloud requests include the current message and up to ten earlier messages. Free Google requests may be reviewed for training. Cloud chat requires adult confirmation. The GitHub panel reads public content through GitHub’s API and falls back to a saved list when rate limited. Private repository access, commits and pull requests require separate authorization. See [security guidance](SECURITY.md).

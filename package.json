@@ -1,0 +1,1 @@
+{"name":"volt-ai","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"build":"node build.mjs","test":"node --check client.js && node build.mjs && node test.mjs"}}

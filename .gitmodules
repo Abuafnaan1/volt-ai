@@ -1,0 +1,33 @@
+[submodule "projects/OmniRoute"]
+	path = projects/OmniRoute
+	url = https://github.com/Abuafnaan1/OmniRoute.git
+[submodule "projects/CLI-Anything"]
+	path = projects/CLI-Anything
+	url = https://github.com/Abuafnaan1/CLI-Anything.git
+[submodule "projects/free-claude-code"]
+	path = projects/free-claude-code
+	url = https://github.com/Abuafnaan1/free-claude-code.git
+[submodule "projects/claude-mem"]
+	path = projects/claude-mem
+	url = https://github.com/Abuafnaan1/claude-mem.git
+[submodule "projects/superpowers"]
+	path = projects/superpowers
+	url = https://github.com/Abuafnaan1/superpowers.git
+[submodule "projects/ui-ux-pro-max-skill"]
+	path = projects/ui-ux-pro-max-skill
+	url = https://github.com/Abuafnaan1/ui-ux-pro-max-skill.git
+[submodule "projects/freellmapi"]
+	path = projects/freellmapi
+	url = https://github.com/Abuafnaan1/freellmapi.git
+[submodule "projects/paperclip"]
+	path = projects/paperclip
+	url = https://github.com/Abuafnaan1/paperclip.git
+[submodule "projects/public-apis"]
+	path = projects/public-apis
+	url = https://github.com/Abuafnaan1/public-apis.git
+[submodule "projects/ECC"]
+	path = projects/ECC
+	url = https://github.com/Abuafnaan1/ECC.git
+[submodule "projects/day-trader-skill"]
+	path = projects/day-trader-skill
+	url = https://github.com/Abuafnaan1/day-trader-skill.git
