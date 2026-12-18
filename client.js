@@ -31,7 +31,7 @@ $('mic').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecog
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{$('prompt').value=['Help me write ','Help me code ','Explain what is known about '][i];$('prompt').focus()})
 function select(m){if(choice!==m){consent=false;serial++;$('send').disabled=false}choice=m;$('auto').textContent='✧ '+m+' ﹀';$('box').close();hide();msg(models[m]||(['Auto','Browser AI'].includes(m)?'':m+' is not connected yet.'));list()}
 function picker(){const c=popup('Free Hybrid','Auto uses the first available free cloud model. Browser AI keeps messages on device.');for(const m of ['Auto',...Object.keys(models),'Browser AI'])btn(c,m,()=>select(m))}
-$('mode').onclick=$('auto').onclick=picker
+$('auto').onclick=picker
 function list(){
  $('free').replaceChildren();$('web').replaceChildren()
  const names=['DeepSeek','Qwen','Gemma','Llama','ChatGPT','Claude','Gemini']
