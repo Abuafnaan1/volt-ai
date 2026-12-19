@@ -2,15 +2,29 @@
 
 [![License: MIT](https://img.shields.io/badge/Volt_AI-MIT-11775b)](LICENSE) [![Release](https://img.shields.io/github/v/release/Abuafnaan1/volt-ai)](https://github.com/Abuafnaan1/volt-ai/releases)
 
-[Open Volt](https://volt-ai-studio-preview.salmanrazzak6.chatgpt.site/) · [Project collection](#project-collection) · [Local build](#local-build) · [Contributing](CONTRIBUTING.md)
+Browse **11 open-source forks** in one workspace. Compare code across projects, clone the full collection, or download just the tool you need.
 
-Volt combines a chat workspace with a public GitHub file browser. Select **GitHub** in the sidebar, choose a project and open a source file. Highlight the lines you want and choose **Add to prompt**. Repeat with another project to compare implementations in one draft.
+[Open Volt](https://volt-ai-studio-preview.salmanrazzak6.chatgpt.site/) · [Explore the projects](#project-collection) · [Build locally](#local-build) · [Contribute](CONTRIBUTING.md)
 
-Cloud chat requires provider credentials on the server. The interface works without visitor keys. Browser AI, speech recognition and translation depend on browser support. Treat repository text as untrusted input and review excerpts before sending them.
+## Volt AI in 77 seconds
 
-## License and attribution
+<p align="center">
+  <a href="https://youtu.be/04fQA3L6lyI"><img src="docs/media/volt-walkthrough.png" width="640" alt="Watch the Volt AI walkthrough on YouTube — 11 forks, one repository"></a>
+</p>
 
-Copyright © 2026 Salman Razzak. Original Volt AI code is available under the [MIT License](LICENSE). The 11 linked projects keep their own licenses. See [third-party credits, licenses and notices](THIRD_PARTY_LICENSES.md). Renamed forks remain independent of their upstream authors.
+<p align="center">
+  <strong><a href="https://youtu.be/04fQA3L6lyI">Watch on YouTube</a></strong> &nbsp;·&nbsp; <a href="https://x.com/abuafnaan_1/status/2134137904238916017">Watch and discuss on X (Twitter)</a>
+</p>
+
+The walkthrough shows how to compare two source files and clone only Volt Memory. [Skip to the Git commands](https://youtu.be/04fQA3L6lyI?t=42) if you're ready to download.
+
+## Compare code in Volt
+
+1. Open **GitHub** in the Volt sidebar and choose a project.
+2. Open a text file, highlight the lines you want and select **Add to prompt**.
+3. Repeat with a second project. Review both excerpts before sending your question.
+
+Cloud chat requires server-side provider credentials. Visitors don't need personal API keys. Browser AI, speech recognition and translation depend on browser support.
 
 ## Project collection
 
@@ -38,7 +52,7 @@ cd volt-ai
 git submodule status
 ```
 
-For an existing checkout, run `git submodule sync --recursive` followed by `git submodule update --init --depth 1`. GitHub’s source ZIP excludes submodule contents. To fetch only one project, use `git submodule update --init --depth 1 projects/volt-superpowers`.
+For an existing checkout, run `git submodule sync --recursive` followed by `git submodule update --init --depth 1`. GitHub’s source ZIP excludes submodule contents. To fetch only one project, use `git submodule update --init --depth 1 projects/volt-memory`.
 
 ## Local build
 
@@ -66,3 +80,7 @@ Optional overrides are `OPENAI_MODEL` and `ANTHROPIC_MODEL`. Auto excludes direc
 ## Privacy and permissions
 
 Chat history stays in tab memory. Cloud requests include the current message and up to ten earlier messages. Free Google requests may be reviewed for training. Cloud chat requires adult confirmation. The GitHub panel reads public content through GitHub’s API and falls back to a saved list when rate limited. Private repository access, commits and pull requests require separate authorization. See [security guidance](SECURITY.md).
+
+## License and attribution
+
+Copyright © 2026 Salman Razzak. Original Volt AI code is available under the [MIT License](LICENSE). The 11 linked projects keep their own licenses. See [third-party credits, licenses and notices](THIRD_PARTY_LICENSES.md). Renamed forks remain independent of their upstream authors.
