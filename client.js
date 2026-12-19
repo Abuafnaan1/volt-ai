@@ -6,6 +6,7 @@ function popup(title,info=''){const c=$('content');c.replaceChildren();for(const
 $('close').onclick=()=>$('box').close()
 const examples=['Plan a 7-day trip to Japan','Refactor this Python code','Explain quantum computing']
 function recent(parent,term=''){
+ $('historyTitle').textContent=threads.length?'Recent chats':'Try a prompt'
  parent.replaceChildren()
  for(const th of threads.length?threads:examples.map(title=>({title}))){if(th.title.toLowerCase().includes(term.toLowerCase()))btn(parent,'▢　'+th.title.slice(0,45),()=>{reset();if(th.items){active=th;render()}else $('prompt').value=th.title;$('box').close()})}
 }
@@ -107,8 +108,9 @@ const repoBase='https://github.com/'+repoOwner+'/'
 const apiBase='https://api.github.com/'
 let projects=['volt-ai','volt-code','volt-cli','volt-memory','volt-router','volt-superpowers','volt-llm-api','volt-design','volt-orchestrator','volt-agent-core','volt-api-hub','volt-trader'].map(name=>({name}))
 let syncStatus='Saved public list',viewId=0
-const repoButton=btn($('side'),'⌘　 GitHub',showProjects)
+const repoButton=btn($('side'),'GitHub projects',showProjects)
 $('studio').after(repoButton)
+repoButton.insertAdjacentHTML('afterbegin','<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>')
 async function githubRead(url,raw=false){
  const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error(r.status===403||r.status===429?'GitHub rate limit reached.':'GitHub could not return this item.')

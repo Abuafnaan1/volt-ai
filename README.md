@@ -4,7 +4,7 @@
 
 Browse **11 open-source forks** in one workspace. Compare code across projects, clone the full collection, or download just the tool you need.
 
-[Open Volt](https://volt-ai-studio-preview.salmanrazzak6.chatgpt.site/) · [Explore the projects](#project-collection) · [Build locally](#local-build) · [Contribute](CONTRIBUTING.md)
+[Open Volt](https://volt-ai.salmanrazzak6.chatgpt.site/) · [Explore the projects](#project-collection) · [Build locally](#local-build) · [Contribute](CONTRIBUTING.md)
 
 ## Volt AI in 77 seconds
 
