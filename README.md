@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/Volt_AI-MIT-11775b)](LICENSE) [![Release](https://img.shields.io/github/v/release/Abuafnaan1/volt-ai)](https://github.com/Abuafnaan1/volt-ai/releases)
 
-Browse **11 open-source forks** in one workspace. Compare code across projects, clone the full collection, or download just the tool you need.
+Chat with free cloud models in Auto, build custom assistants and browse **11 open-source forks** in one workspace. Compare code across projects, clone the full collection, or download just the tool you need.
 
 [Open Volt](https://volt-ai.salmanrazzak6.chatgpt.site/) · [Explore the projects](#project-collection) · [Build locally](#local-build) · [Contribute](CONTRIBUTING.md)
 
@@ -20,11 +20,20 @@ The walkthrough shows how to compare two source files and clone only Volt Memory
 
 ## Compare code in Volt
 
-1. Open **GitHub** in the Volt sidebar and choose a project.
+1. Open **Library → GitHub projects** and choose a project.
 2. Open a text file, highlight the lines you want and select **Add to prompt**.
 3. Repeat with a second project. Review both excerpts before sending your question.
 
-Cloud chat requires server-side provider credentials. Visitors don't need personal API keys. Browser AI, speech recognition and translation depend on browser support.
+### Start chatting without API keys
+
+1. Enter a prompt with **Auto** selected. Choose **Continue with Puter** and sign in when prompted. The ChatGPT account link is separate.
+2. Review the 18+ notice before sending. With no owner keys configured, Auto checks the [Puter catalog](https://docs.puter.com/AI/listModels/) for text models marked `:free` with zero input and output prices. The list refreshes before each cloud message and every five minutes after connection.
+3. On a model rate limit, Auto tries up to two other eligible models. It can continue locally if the browser already has a model available. Account limits and daily quotas still apply. Auto never switches to a paid Puter model.
+4. Choose GPT, Claude or Gemini explicitly for other models. These can charge your Puter account. Confirm the model before sending. Use **Settings → Disconnect Puter** to sign out.
+
+Puter runs its SDK in the page after you choose to connect. Messages and bot instructions go to Puter and the selected provider. Keep sensitive content out of cloud prompts. Bot presets can share an underlying model. Media generation and live search require separate integrations.
+
+ Browser AI, speech recognition and translation depend on browser support.
 
 ## Project collection
 
